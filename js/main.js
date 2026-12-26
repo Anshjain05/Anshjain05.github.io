@@ -42,7 +42,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 {
   const canvas = $('flow'), ctx = canvas.getContext('2d');
   const MISSING = 0, DUPLICATE = 1, SAME = 2, LOADED = 3;
-  const COLORS = ['#ff8a75', '#a9b0f5', '#d9dcfa', '#ffd23f'];
+  const COLORS = ['#dba79c', '#8ea2ba', '#cdd7e3', '#a9cdec'];
   const CITIES = ['Indore', 'Pune', 'Delhi', 'Surat', 'Kochi', 'Jaipur', 'Nagpur', 'Bhopal'];
   const any = list => list[Math.floor(Math.random() * list.length)];
 
@@ -135,7 +135,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
       ctx.fillStyle = b.slot === null ? '#ffffff' : COLORS[b.bin];
       ctx.beginPath(); ctx.roundRect(b.x, b.y, bw, bh, 3); ctx.fill();
       if (b.own) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.strokeRect(b.x - 3, b.y - 3, bw + 6, bh + 6); }
-      if (wideRows()) { ctx.fillStyle = '#15162f'; ctx.fillText(b.row.id ?? 'null', b.x + bw / 2, b.y + bh / 2 + 1); }
+      if (wideRows()) { ctx.fillStyle = '#1a2433'; ctx.fillText(b.row.id ?? 'null', b.x + bw / 2, b.y + bh / 2 + 1); }
     }
   }
 
