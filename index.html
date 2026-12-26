@@ -32,6 +32,7 @@
   <button id="menu" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#work">Client work</a>
+    <a href="#stories">Case studies</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
@@ -93,7 +94,7 @@
     <button class="chip" data-client="PEO" aria-pressed="false">PEO</button>
     <button class="chip" data-client="Finance" aria-pressed="false">Finance</button>
     <button class="chip" id="techoff" hidden></button>
-    <span id="count" role="status"></span>
+    <span class="count" id="count" role="status"></span>
   </div>
   <div class="jobs">
     <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|SQL|Python|Business Central" open>
@@ -237,7 +238,16 @@
   </div>
 </section>
 
-<section class="band tint" id="projects">
+<section class="band tint" id="stories">
+  <h2>Engineering case studies &amp; debugging war stories</h2>
+  <p class="sub">Production problems I have worked through, how I approached them, and what changed.</p>
+  <ul class="metrics" id="metrics" aria-label="Impact in numbers"></ul>
+  <div class="filters" id="storyfilters" role="group" aria-label="Filter stories by category"><span class="count" id="storycount" role="status"></span></div>
+  <ul class="cards" id="cards"></ul>
+  <noscript><p>Please turn on JavaScript to read the case studies.</p></noscript>
+</section>
+
+<section class="band" id="projects">
   <h2>Personal projects</h2>
   <div class="feature">
     <div class="viewer"><div class="shots" id="shots" tabindex="0" role="region" aria-label="Dashboard pages, scroll sideways">
@@ -262,7 +272,7 @@
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band tint" id="skills">
   <h2>Skills</h2>
   <p class="sub">Pick an underlined skill to see the client projects that use it.</p>
   <dl class="skills">
@@ -274,7 +284,7 @@
   </dl>
 </section>
 
-<section class="band tint" id="about">
+<section class="band" id="about">
   <h2>About me</h2>
   <div class="about">
     <div>
@@ -311,6 +321,20 @@
 </main>
 
 <footer>© 2026 Ansh Jain. Indore, India.</footer>
+<dialog class="drawer" id="story" aria-labelledby="storytitle">
+  <div class="sheet">
+    <div class="sheetbar">
+      <button class="chip" id="storyprev">Previous</button>
+      <button class="chip" id="storynext">Next</button>
+      <span class="count" id="storyat"></span>
+      <button class="chip" id="storyclose" aria-label="Close case study">Close</button>
+    </div>
+    <div class="sheetbody" id="storybody"></div>
+  </div>
+</dialog>
+
 <script src="js/main.js"></script>
+<script src="js/data/engineeringStories.js"></script>
+<script src="js/stories.js"></script>
 </body>
 </html>
