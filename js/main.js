@@ -298,13 +298,3 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
   }, { threshold: 0.6 });
   first.observe(jobs[0]);
 }
-
-/* ---------- dashboard pages ---------- */
-{
-  const shots = $('shots'), tabs = [...document.querySelectorAll('.pages .chip')];
-  tabs.forEach((t, i) => t.onclick = () => shots.scrollTo({ left: shots.children[i].offsetLeft - shots.children[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' }));
-  shots.addEventListener('scroll', () => {
-    const at = Math.round(shots.scrollLeft / shots.clientWidth);
-    tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === at));
-  }, { passive: true });
-}

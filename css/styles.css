@@ -92,7 +92,7 @@ html:not(.js) .sim{display:none}
 .chip[aria-pressed=true],#techoff{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 16px}
 .count{color:var(--soft);margin-left:6px}
-html:not(.js) :is(.filters,.pages){display:none}
+html:not(.js) .filters{display:none}
 
 /* client projects */
 .jobs{border-bottom:1.5px solid var(--rule)}
@@ -182,17 +182,12 @@ html:not(.js) :is(.filters,.pages){display:none}
 .takeaway p{font-size:17px;font-weight:600;line-height:1.4}
 .sheetbody>.tags{margin-top:24px}
 
-.feature{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:8px;scrollbar-width:none}
-.shots img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:8px;background:#fff}
 h3+p{margin-top:.6em}
 .tools{color:var(--soft);font-size:14px;margin-bottom:.6em}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;font-weight:600}
 .links a{padding-block:8px}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,2.6vw,34px) clamp(22px,2.6vw,34px);margin-top:clamp(32px,3.6vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,2.6vw,34px)}
 .grid article{grid-column:span 2;border-top:1.5px solid var(--rule);padding-top:14px}
-.grid article:nth-child(n+4){grid-column:span 3}
 .grid p{margin-bottom:.6em}
 
 .skills{margin:20px 0 0}
@@ -229,9 +224,9 @@ footer{background:var(--navy);color:#bccadb;padding-block:0 22px;font-size:14px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metrics li:nth-child(odd){padding-left:0;border-left:0}
   .metrics li:nth-child(n+3){border-top:1.5px solid var(--rule)}
-  .grid article,.grid article:nth-child(n+4){grid-column:span 3}
+  .grid article{grid-column:span 3}
   .grid article:last-child{grid-column:span 6}
-  .feature,.about{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .js .menu{display:grid}
@@ -275,4 +270,4 @@ footer{background:var(--navy);color:#bccadb;padding-block:0 22px;font-size:14px}
   .grid article:nth-child(n){grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.stop,.job summary,.job summary::after,.card,.read span,.drawer.leaving,.drawer.leaving::backdrop{transition:none}.card,.drawer,.drawer::backdrop{animation:none}.card:hover{transform:none}.flow.live li.pass::after{animation:none}}
-@media print{.bar,.sim,.actions,.shots{display:none}.hero,.contact,footer{background:none;color:#000}.contact a:not(.btn),.facts{color:#000}}
+@media print{.bar,.sim,.actions{display:none}.hero,.contact,footer{background:none;color:#000}.contact a:not(.btn),.facts{color:#000}}
