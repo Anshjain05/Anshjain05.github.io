@@ -31,7 +31,7 @@
   <a class="brand" href="#top">Ansh Jain</a>
   <button id="menu" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#work">Work</a>
+    <a href="#work">Client work</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
@@ -66,6 +66,13 @@
         <button id="pause" class="btn small line">Pause</button>
       </div>
     </div>
+    <form id="own" class="own" autocomplete="off">
+      <span>Try your own row:</span>
+      <label>Customer ID <input id="ownid" inputmode="numeric" maxlength="5" value="1005" size="6"></label>
+      <label>City <input id="owncity" maxlength="20" value="Mumbai" size="12"></label>
+      <button class="btn small">Send it</button>
+      <output id="verdict">IDs 1001 to 1059 are already stored. Try sending the same row twice, or leave the ID empty.</output>
+    </form>
     <canvas id="flow" role="img" aria-label="Animation of data rows moving along a belt and dropping into four groups: missing ID, duplicate, no change, and loaded"></canvas>
     <dl class="bins">
       <div><dt>Missing ID</dt><dd id="n0">0</dd></div>
@@ -77,65 +84,168 @@
 </section>
 
 <section class="band" id="work">
-  <h2>Client work</h2>
-  <p class="sub">Production systems I have built at Orange Data Tech. Client names are left out.</p>
-
-  <article class="job">
-    <div class="key"><b>1,000+</b><span>invoices sent every day</span></div>
-    <div class="what">
-      <h3>Moving a logistics company off SAP</h3>
-      <p>I designed and deployed the migration and daily sync pipelines into Dynamics 365 Business Central, which let the client retire its old SAP system completely.</p>
-      <p>On top of that I built a scheduled engine that sends invoices to 300 to 500 customers a day as PDF or Excel. Contacts and exclusions live in a rules table, so a new billing rule needs no code release.</p>
-      <ol class="path"><li>SAP</li><li>Microsoft Fabric</li><li>Business Central</li><li>Customer invoices</li></ol>
-    </div>
-  </article>
-
-  <article class="job">
-    <div class="key"><b>5,000</b><span>rows a second, millions in total</span></div>
-    <div class="what">
-      <h3>Replacing Fivetran for an automotive client</h3>
-      <p>I rebuilt the client's ingestion with Fabric Copy Jobs. It moves millions of rows at near real-time latency.</p>
-      <p>Before building, I compared Copy Job, Eventhouse and Mirroring on cost, latency and complexity, and chose the design from that.</p>
-      <ol class="path"><li>Source databases</li><li>Fabric Copy Job</li><li>Fabric</li></ol>
-    </div>
-  </article>
-
-  <article class="job">
-    <div class="key"><b>Only changes</b><span>move downstream</span></div>
-    <div class="what">
-      <h3>Keeping customer master data in sync</h3>
-      <p>Incremental loads compare a checksum for each customer, so unchanged records are skipped. A stored procedure removes duplicates with <code>ROW_NUMBER()</code>, validates missing values and writes everything in one transaction.</p>
-      <ol class="path"><li>Business Central</li><li>Checksum compare</li><li>SQL Server</li></ol>
-    </div>
-  </article>
-
-  <article class="job">
-    <div class="key"><b>Two-way</b><span>payment sync</span></div>
-    <div class="what">
-      <h3>Payments and live shipment tracking</h3>
-      <p>I connected the transport system, the payment platform and Business Central in both directions, with a Power BI dashboard showing run status and failures. A second feed brings in shipment positions from Project44 in near real time.</p>
-      <ol class="path"><li>Project44</li><li>Azure Functions</li><li>Open Mirroring</li><li>Fabric</li></ol>
-    </div>
-  </article>
-
-  <article class="job">
-    <div class="key"><b>End to end</b><span>with a full audit log</span></div>
-    <div class="what">
-      <h3>HR data into Snowflake</h3>
-      <p>A Python pipeline pulls HR records from the iSolved API and loads them into Snowflake for reporting, handling failures and logging every run.</p>
-      <ol class="path"><li>iSolved API</li><li>Python</li><li>Snowflake</li></ol>
-    </div>
-  </article>
+  <h2>Client projects</h2>
+  <p class="sub">Work I have done at Orange Data Tech, with client names left out. Open a project to follow its data.</p>
+  <div class="filters" role="group" aria-label="Filter projects by client type">
+    <button class="chip" data-client="" aria-pressed="true">All</button>
+    <button class="chip" data-client="Logistics" aria-pressed="false">Logistics</button>
+    <button class="chip" data-client="Automotive" aria-pressed="false">Automotive</button>
+    <button class="chip" data-client="PEO" aria-pressed="false">PEO</button>
+    <button class="chip" data-client="Finance" aria-pressed="false">Finance</button>
+    <button class="chip" id="techoff" hidden></button>
+    <span id="count" role="status"></span>
+  </div>
+  <div class="jobs">
+    <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|SQL|Python|Business Central" open>
+      <summary><span class="who">Logistics</span><h3>Moving a logistics company off SAP</h3><span class="res">SAP fully retired</span></summary>
+      <div class="open">
+        <div class="story"><p>I designed and deployed the pipelines that moved the company onto Dynamics 365 Business Central and now keep it in sync every day. It is live in production, and the old SAP system is gone.</p><p class="tools">Microsoft Fabric, SQL, Python, Business Central</p></div>
+        <ol class="flow">
+          <li><b>Core logistics system</b><p>The system the company runs on every day. This is where the data starts.</p></li>
+          <li><b>Fabric pipelines</b><p>Pipelines carried out the migration, then took over the daily sync.</p></li>
+          <li><b>Business Central</b><p>The new ERP receives the data. With this live, SAP could be switched off.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|Python|SQL|Business Central">
+      <summary><span class="who">Logistics</span><h3>Invoices that send themselves</h3><span class="res">1,000+ invoices a day</span></summary>
+      <div class="open">
+        <div class="story"><p>A scheduled engine builds and emails invoices for a logistics company, with no manual work. New billing rules are a change in a table, not a code release.</p><p class="tools">Microsoft Fabric, Python, SQL, Business Central</p></div>
+        <ol class="flow">
+          <li><b>Invoice data</b><p>New invoices are picked up on a schedule.</p></li>
+          <li><b>Rules table</b><p>Holds each customer's contacts and the invoice types to leave out.</p></li>
+          <li><b>Report engine</b><p>Builds a PDF or an Excel file, whichever that customer wants.</p></li>
+          <li><b>Customer inbox</b><p>300 to 500 customers receive their invoices each day.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|Python|SQL|Power BI|Business Central">
+      <summary><span class="who">Logistics</span><h3>Two-way payment sync</h3><span class="res">Three systems in step</span></summary>
+      <div class="open">
+        <div class="story"><p>Configurable middleware for a logistics company that keeps its core system, its payment platform and Business Central in agreement, in both directions.</p><p class="tools">Microsoft Fabric, Python, SQL, Power BI, Business Central</p></div>
+        <ol class="flow">
+          <li><b>Core logistics system</b><p>Payment records start here.</p></li>
+          <li><b>Fabric middleware</b><p>Moves data both ways and writes every run to a log table.</p></li>
+          <li><b>Payment platform</b><p>Receives records and sends payment results back.</p></li>
+          <li><b>Power BI</b><p>Shows run status, failures and volume to the operations team.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|Azure Functions|Python">
+      <summary><span class="who">Logistics</span><h3>Live shipment tracking</h3><span class="res">Near real time</span></summary>
+      <div class="open">
+        <div class="story"><p>A tracking feed that shows a logistics company where its shipments are, without waiting for a nightly load.</p><p class="tools">Microsoft Fabric, Azure Functions, Python</p></div>
+        <ol class="flow">
+          <li><b>Project44</b><p>Sends an update when a shipment moves.</p></li>
+          <li><b>Azure Functions</b><p>Receive each update as it arrives.</p></li>
+          <li><b>Open Mirroring</b><p>Streams the updates into Fabric with little delay.</p></li>
+          <li><b>Fabric</b><p>Operations can see the latest shipment positions.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Logistics" data-tech="Microsoft Fabric|SQL|Business Central">
+      <summary><span class="who">Logistics</span><h3>Customer master data sync</h3><span class="res">Only changes move</span></summary>
+      <div class="open">
+        <div class="story"><p>Keeps customer records in SQL Server matched to Business Central. The pipeline at the top of this page uses the same checks.</p><p class="tools">Microsoft Fabric, SQL, Business Central</p></div>
+        <ol class="flow">
+          <li><b>Business Central</b><p>Holds the master copy of every customer.</p></li>
+          <li><b>Checksum compare</b><p>A checksum per customer shows which records changed. The rest are skipped.</p></li>
+          <li><b>Stored procedure</b><p>Removes duplicates with ROW_NUMBER() and flags rows with missing values.</p></li>
+          <li><b>SQL Server</b><p>Everything is written in one transaction, so a failure leaves nothing half done.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Automotive" data-tech="Microsoft Fabric|SQL">
+      <summary><span class="who">Automotive</span><h3>Replacing Fivetran</h3><span class="res">5,000 rows a second</span></summary>
+      <div class="open">
+        <div class="story"><p>I replaced an automotive company's Fivetran ingestion with Fabric Copy Jobs that move millions of rows. First I compared Copy Job, Eventhouse and Mirroring on cost, latency and complexity.</p><p class="tools">Microsoft Fabric, SQL</p></div>
+        <ol class="flow">
+          <li><b>Source databases</b><p>The company's operational data.</p></li>
+          <li><b>Fabric Copy Job</b><p>Picks up changes at near real-time latency. It won the comparison.</p></li>
+          <li><b>Fabric</b><p>Data lands ready for reporting, with no separate ingestion tool to pay for.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Automotive" data-tech="Microsoft Fabric|Snowflake|SQL">
+      <summary><span class="who">Automotive</span><h3>One copy of data for Fabric and Snowflake</h3><span class="res">No duplicate storage</span></summary>
+      <div class="open">
+        <div class="story"><p class="state">Proof of concept</p><p>For an automotive company using both platforms: Fabric writes the data once and Snowflake reads that same copy, with no pipeline in between.</p><p class="tools">Microsoft Fabric, Snowflake, SQL</p></div>
+        <ol class="flow">
+          <li><b>Fabric Lakehouse</b><p>Writes manufacturing data as Delta tables.</p></li>
+          <li><b>OneLake</b><p>Adds Iceberg metadata, so other engines can read the same files.</p></li>
+          <li><b>Snowflake</b><p>Reads the tables in place and checks for updates every 60 seconds.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Automotive" data-tech="Microsoft Fabric|SQL">
+      <summary><span class="who">Automotive</span><h3>Private route from plant databases</h3><span class="res">Nothing exposed online</span></summary>
+      <div class="open">
+        <div class="story"><p class="state">Proof of concept</p><p>A way for an automotive company to bring on-premises SQL Server and SAP HANA data into Fabric without opening either database to the internet.</p><p class="tools">Microsoft Fabric, SQL</p></div>
+        <ol class="flow">
+          <li><b>SQL Server and SAP HANA</b><p>Stay on a private network with no public address.</p></li>
+          <li><b>Data gateway</b><p>Sits on the same private network and only makes outbound connections.</p></li>
+          <li><b>Fabric Copy Job</b><p>Loads inserts, updates and deletes incrementally.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Automotive" data-tech="Python|SQL|Snowflake|Microsoft Fabric">
+      <summary><span class="who">Automotive</span><h3>Checking data across three platforms</h3><span class="res">No more manual checks</span></summary>
+      <div class="open">
+        <div class="story"><p>A Python tool that proves tables match after they are copied between SQL Server, Fabric and Snowflake for an automotive company. It replaced repetitive checking by hand.</p><p class="tools">Python, SQL, Snowflake, Microsoft Fabric</p></div>
+        <ol class="flow">
+          <li><b>Two tables</b><p>For example, the same table in SQL Server and Snowflake.</p></li>
+          <li><b>Compare</b><p>Lines up the rows and checks every value.</p></li>
+          <li><b>Report</b><p>Gives a pass or fail, with each mismatch listed in Excel.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="PEO" data-tech="Python|Snowflake|SQL">
+      <summary><span class="who">PEO</span><h3>HR data into Snowflake</h3><span class="res">Every run audited</span></summary>
+      <div class="open">
+        <div class="story"><p>An end-to-end pipeline that brings HR data into Snowflake for reporting at a PEO company, which runs HR and payroll for other businesses.</p><p class="tools">Python, Snowflake, SQL</p></div>
+        <ol class="flow">
+          <li><b>iSolved API</b><p>The HR platform holding the source data.</p></li>
+          <li><b>Python</b><p>Extracts each response and maps its JSON to table columns.</p></li>
+          <li><b>Snowflake</b><p>Stores the data for HR reporting.</p></li>
+          <li><b>Log tables</b><p>Record each run and failure, so problems can be traced.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="PEO" data-tech="Python|Azure Functions|Snowflake|SQL">
+      <summary><span class="who">PEO</span><h3>SharePoint files, ready for AI search</h3><span class="res">120 automated tests</span></summary>
+      <div class="open">
+        <div class="story"><p class="state">Built and tested</p><p>Keeps a copy of a PEO company's SharePoint documents up to date, so an AI assistant can search current files. It follows edits, renames, moves and deletes.</p><p class="tools">Python, Azure Functions, Snowflake, SQL</p></div>
+        <ol class="flow">
+          <li><b>SharePoint</b><p>A notification arrives when someone changes a file.</p></li>
+          <li><b>Azure Function</b><p>Asks Microsoft Graph what changed since last time, so no change is missed.</p></li>
+          <li><b>Snowflake</b><p>Logs each change once, even if a batch is replayed.</p></li>
+          <li><b>Blob Storage</b><p>Files are copied, moved or archived to match SharePoint.</p></li>
+        </ol>
+      </div>
+    </details>
+    <details class="job" data-client="Finance" data-tech="Python">
+      <summary><span class="who">Finance</span><h3>Matching investor statements</h3><span class="res">Mismatches highlighted</span></summary>
+      <div class="open">
+        <div class="story"><p>A desktop tool for a finance client that compares investor figures in two Excel files, including password-protected ones.</p><p class="tools">Python</p></div>
+        <ol class="flow">
+          <li><b>Two Excel files</b><p>A benchmark file and an export from the CRM.</p></li>
+          <li><b>Match investors</b><p>Finds the investor IDs and lines up the columns.</p></li>
+          <li><b>Report</b><p>Marks every matching and mismatching value in a new workbook.</p></li>
+        </ol>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section class="band tint" id="projects">
-  <h2>Projects</h2>
+  <h2>Personal projects</h2>
   <div class="feature">
-    <div class="shots" tabindex="0" role="region" aria-label="Dashboard pages, scroll sideways">
+    <div class="viewer"><div class="shots" id="shots" tabindex="0" role="region" aria-label="Dashboard pages, scroll sideways">
       <img src="assets/img/adventureworks-1.webp" width="1600" height="913" loading="lazy" alt="Executive summary page: $1.83M monthly revenue, orders by category, product table and sales map">
       <img src="assets/img/adventureworks-2.webp" width="1600" height="913" loading="lazy" alt="Product detail page: targets, weekly profit with a price adjustment slider, and weekly returns">
       <img src="assets/img/adventureworks-3.webp" width="1600" height="913" loading="lazy" alt="Customer page: top customers and orders by income, occupation and age">
     </div>
+    <div class="pages" role="group" aria-label="Dashboard page"><button class="chip" aria-pressed="true">Summary</button><button class="chip" aria-pressed="false">Product detail</button><button class="chip" aria-pressed="false">Customers</button></div></div>
     <div>
       <h3>Sales analytics dashboard</h3>
       <p>A three-page Power BI report on Microsoft's AdventureWorks sample data. It covers sales against targets, product profit with a what-if price slider, and customer groups.</p>
@@ -154,10 +264,11 @@
 
 <section class="band" id="skills">
   <h2>Skills</h2>
+  <p class="sub">Pick an underlined skill to see the client projects that use it.</p>
   <dl class="skills">
-    <div><dt>Languages</dt><dd>Python (PySpark, Pandas, Flask, pytest), SQL (T-SQL, stored procedures, window functions), KQL, DAX</dd></div>
+    <div><dt>Languages</dt><dd><button class="skill" data-tech="Python">Python</button>, <button class="skill" data-tech="SQL">SQL</button>, PySpark, Pandas, T-SQL stored procedures, KQL, DAX</dd></div>
     <div><dt>Data engineering</dt><dd>Incremental loading, delta detection, data modeling, medallion architecture, data quality checks, REST API ingestion, pipeline monitoring</dd></div>
-    <div><dt>Platforms</dt><dd>Microsoft Fabric, Snowflake, SQL Server, Azure Functions, Power BI, Dynamics 365 Business Central, Git and GitHub</dd></div>
+    <div><dt>Platforms</dt><dd><button class="skill" data-tech="Microsoft Fabric">Microsoft Fabric</button>, <button class="skill" data-tech="Snowflake">Snowflake</button>, <button class="skill" data-tech="Azure Functions">Azure Functions</button>, <button class="skill" data-tech="Power BI">Power BI</button>, <button class="skill" data-tech="Business Central">Business Central</button>, SQL Server, Git and GitHub</dd></div>
     <div><dt>AI</dt><dd>RAG, LLM APIs, ChromaDB, Snowflake Cortex AI, Microsoft AI Foundry</dd></div>
     <div><dt>Used in proofs of concept</dt><dd>dbt Core, Apache Airflow, CI/CD with GitHub Actions</dd></div>
   </dl>

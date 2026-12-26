@@ -10,11 +10,11 @@ Plain HTML, CSS and JavaScript. No framework, no build step and no third-party r
 |---|---|
 | `index.html` | All page content |
 | `css/styles.css` | Layout, light and dark colours |
-| `js/main.js` | Menu, theme switch, and the live pipeline in the header |
+| `js/main.js` | Menu, theme switch, live pipeline, project filters and data flows |
 | `assets/` | Font, photo and dashboard images |
 | `Ansh_Jain_Resume.pdf` | Resume behind the download buttons |
 
-The pipeline in the header uses made-up rows but real checks: missing ID, duplicate in the batch, then a checksum comparison so only changed rows load.
+The pipeline in the header uses made-up rows but real checks: missing ID, duplicate in the batch, then a checksum comparison so only new or changed rows load. Visitors can send their own row.
 
 ## Run it locally
 
