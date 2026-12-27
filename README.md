@@ -1,4 +1,4 @@
-# Ansh Jain, data engineer
+# Ansh Jain, Data Engineer
 
 Source for my portfolio: **https://anshjain05.github.io/**
 
